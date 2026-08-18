@@ -1,92 +1,448 @@
-## Monitor de Frequência Cardíaca via Webcam (rPPG)
+# Monitor de Frequência Cardíaca via Webcam (rPPG)
 
-Python
-OpenCV
-NumPy
-Status
+### Computer Vision · Digital Signal Processing · Biomedical Signal Processing · Python · OpenCV
 
-Este projeto implementa um monitor de frequência cardíaca em tempo real utilizando Fotopletismografia Remota (rPPG). Através do processamento de vídeo de uma webcam comum, o sistema detecta variações imperceptíveis na coloração da pele causadas pelo fluxo sanguíneo microvascular, extraindo o batimento cardíaco com alta precisão.
+## Status
 
-Desenvolvido para a disciplina de Processamento Digital de Sinais em Tempo Discreto no Programa de Pós-Graduação em Engenharia Elétrica da UFSCar.
+🟢 **Concluído — Projeto de portfólio / Processamento Digital de Sinais**
 
-## Tecnologias e Conceitos Aplicados
+Projeto desenvolvido para a disciplina de **Processamento Digital de Sinais em Tempo Discreto**, no Programa de Pós-Graduação em Engenharia Elétrica da **UFSCar**.
 
-    Fotopletismografia (PPG): Medição de mudanças no volume sanguíneo através da luz.
-    Visão Computacional: Utilização da biblioteca OpenCV para captura e manipulação de frames.
-    Pirâmides Gaussianas: Implementação de funções buildGauss e reconstructFrame para decomposição espacial e redução de ruído.
-    Filtros Digitais FIR: Projeto de um filtro Passa-Banda (1Hz - 2Hz) para isolar a frequência cardíaca humana (45 - 180 BPM).
-    Transformada de Fourier (FFT): Análise espectral do sinal extraído para identificação do pico de frequência correspondente ao pulso.
+O sistema implementa um monitor de frequência cardíaca em tempo real utilizando **Fotopletismografia Remota (rPPG)**, explorando processamento de vídeo, análise de variações cromáticas da pele, filtragem digital e análise espectral para estimar a frequência cardíaca a partir de uma webcam convencional.
 
-## O Projeto do Filtro
+---
 
-Para garantir a fidelidade do sinal biomédico, aplicamos um filtro de resposta de impulso finita (FIR) com janelamento Gaussiano.
+## Sobre o Projeto
 
-A frequência de corte foi definida dinamicamente baseada no FPS da câmera:
-f=1.0⋅FPS⋅[0,149]ordem do filtro
-f=ordem do filtro1.0⋅FPS⋅[0,149]​
+A proposta é extrair sinais relacionados ao pulso cardíaco a partir de pequenas variações na coloração da pele observadas nos frames de vídeo.
 
-O sistema utiliza uma máscara de frequência que admite apenas valores dentro da banda passante, eliminando ruídos de iluminação e movimentação.
+O fluxo geral é:
 
+```text
+Webcam
+  ↓
+Captura de Frames
+  ↓
+Processamento da Região de Interesse
+  ↓
+Extração do Sinal rPPG
+  ↓
+Filtragem Digital
+  ↓
+FFT
+  ↓
+Pico de Frequência
+  ↓
+Estimativa de BPM
+```
 
-## Resultados
+O projeto combina **Visão Computacional, Processamento Digital de Sinais e análise de sinais biomédicos** em uma aplicação de monitoramento sem contato físico.
 
-O sistema foi validado comparando os dados obtidos via webcam com um smartwatch simultaneamente.
+---
 
-    Frequência Detectada: Entre 79,5 e 83,4 BPM.
-    Precisão: Resultados consistentes com a literatura de engenharia biomédica para adultos em repouso.
+## Objetivo
 
+Desenvolver um sistema capaz de estimar a frequência cardíaca utilizando somente uma webcam, aplicando técnicas de:
 
-## Como Executar
+- Fotopletismografia Remota;
+- Visão Computacional;
+- Processamento Digital de Sinais;
+- Filtragem FIR;
+- Transformada de Fourier;
+- Análise espectral.
 
-    Clone o repositório:
+---
 
-    bash
-    Copy
-    git clone https://github.com/seu-usuario/Monitor-de-frequencia-Cardiaca-por-WEB-CAM.git  
+## Funcionalidades
 
-    Instale as dependências:
+- Captura de vídeo em tempo real;
+- Processamento de frames com OpenCV;
+- Extração de informações relacionadas à variação de coloração da pele;
+- Aplicação de processamento espacial;
+- Filtragem do sinal;
+- Análise espectral por FFT;
+- Identificação do pico correspondente à frequência cardíaca;
+- Conversão da frequência detectada para BPM;
+- Monitoramento em tempo real utilizando webcam.
 
-    bash
-    Copy
-    pip install numpy opencv-python  
+---
 
-    Execute o script principal:
+# Pipeline de Processamento
 
-    bash
-    Copy
-    python main.py  
+```text
+1. Captura do vídeo
+        ↓
+2. Processamento dos frames
+        ↓
+3. Extração da informação cromática
+        ↓
+4. Processamento espacial
+        ↓
+5. Extração do sinal temporal
+        ↓
+6. Aplicação do filtro FIR
+        ↓
+7. Transformada de Fourier
+        ↓
+8. Identificação do pico espectral
+        ↓
+9. Conversão para BPM
+        ↓
+10. Exibição da frequência cardíaca
+```
 
-## Autores
+---
 
-    André L. C. S. Santos
-    Thales M. Marques
-    Yuri F. Dubbern
+# Tecnologias e Conceitos
 
-## Referências
+| Categoria | Tecnologia / Conceito |
+|---|---|
+| Linguagem | Python |
+| Visão Computacional | OpenCV |
+| Computação Numérica | NumPy |
+| Processamento de Sinais | DSP |
+| Sinal Biomédico | rPPG / PPG |
+| Filtragem | FIR |
+| Análise Espectral | FFT |
+| Processamento Espacial | Pirâmides Gaussianas |
+| Captura | Webcam |
 
-    McDuff, J. D. et al. (2017). Fusing Partial Camera Signal for Non-Contact Pulse Rate Variability Measurement.
-    Proakis, J. G. (2007). Digital Signal Processing.
+---
 
+# Fotopletismografia Remota (rPPG)
 
-## MIT License  
-  
-Copyright (c) 2026 Yuri F. Dubbern, André L. C. S. Santos, Thales M. Marques  
-  
-Permission is hereby granted, free of charge, to any person obtaining a copy  
-of this software and associated documentation files (the "Software"), to deal  
-in the Software without restriction, including without limitation the rights  
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell  
-copies of the Software, and to permit persons to whom the Software is  
-furnished to do so, subject to the following conditions:  
-  
-The above copyright notice and this permission notice shall be included in all  
-copies or substantial portions of the Software.  
-  
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR  
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,  
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE  
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER  
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,  
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE  
+A **rPPG** permite estimar informações relacionadas ao pulso cardíaco a partir de alterações muito sutis na coloração da pele observadas por uma câmera.
+
+No projeto, o vídeo é processado para extrair um sinal temporal relacionado às variações do fluxo sanguíneo microvascular.
+
+```text
+Webcam
+   ↓
+Variações cromáticas
+   ↓
+Sinal temporal
+   ↓
+Filtragem
+   ↓
+Análise espectral
+   ↓
+Frequência cardíaca
+```
+
+---
+
+# Pirâmides Gaussianas
+
+O processamento utiliza pirâmides Gaussianas para decomposição espacial e redução de ruído.
+
+Foram implementadas funções relacionadas à construção e reconstrução das imagens, incluindo:
+
+```text
+buildGauss
+reconstructFrame
+```
+
+Essa etapa contribui para a decomposição espacial utilizada no processamento do sinal.
+
+---
+
+# Filtro Digital FIR
+
+Para isolar a faixa de frequência correspondente à frequência cardíaca humana, o projeto utiliza um **filtro passa-banda FIR**.
+
+A banda considerada é:
+
+```text
+1 Hz — 2 Hz
+```
+
+correspondente aproximadamente a:
+
+```text
+60 — 120 BPM
+```
+
+O projeto também considera uma faixa de operação de frequência cardíaca de aproximadamente:
+
+```text
+45 — 180 BPM
+```
+
+A implementação utiliza uma janela Gaussiana para o projeto do filtro.
+
+A frequência de corte é definida dinamicamente a partir do FPS da câmera.
+
+---
+
+# Máscara de Frequência
+
+Após a transformação para o domínio da frequência, o sistema aplica uma máscara para preservar somente os componentes dentro da banda de interesse.
+
+```text
+Sinal original
+      ↓
+FFT
+      ↓
+Máscara passa-banda
+      ↓
+Remoção de componentes fora da banda
+      ↓
+Sinal filtrado
+      ↓
+Pico espectral
+```
+
+A abordagem ajuda a reduzir componentes associados a ruídos e variações de iluminação e movimento.
+
+---
+
+# Transformada de Fourier
+
+A **FFT (Fast Fourier Transform)** é utilizada para transformar o sinal temporal em sua representação no domínio da frequência.
+
+O principal objetivo é identificar o pico espectral correspondente ao pulso cardíaco.
+
+```text
+Sinal temporal
+      ↓
+FFT
+      ↓
+Espectro de frequência
+      ↓
+Maior componente na banda cardíaca
+      ↓
+BPM
+```
+
+---
+
+# Resultados
+
+O sistema foi validado comparando a frequência obtida pela webcam com uma medição simultânea realizada por smartwatch.
+
+Resultado observado:
+
+```text
+Frequência detectada:
+79,5 — 83,4 BPM
+```
+
+Os resultados obtidos apresentaram consistência com a faixa observada durante a validação experimental descrita no projeto.
+
+> A comparação foi realizada como validação experimental do projeto e não constitui validação clínica do sistema.
+
+---
+
+# Arquitetura Conceitual
+
+```text
+                    ┌──────────────────┐
+                    │      Webcam      │
+                    └────────┬─────────┘
+                             │
+                             ▼
+                    ┌──────────────────┐
+                    │ OpenCV / Frames  │
+                    └────────┬─────────┘
+                             │
+                             ▼
+                    ┌──────────────────┐
+                    │ Gaussian Pyramid │
+                    │   Processing     │
+                    └────────┬─────────┘
+                             │
+                             ▼
+                    ┌──────────────────┐
+                    │    rPPG Signal   │
+                    └────────┬─────────┘
+                             │
+                             ▼
+                    ┌──────────────────┐
+                    │    FIR Filter    │
+                    └────────┬─────────┘
+                             │
+                             ▼
+                    ┌──────────────────┐
+                    │       FFT        │
+                    └────────┬─────────┘
+                             │
+                             ▼
+                    ┌──────────────────┐
+                    │ Frequency Peak   │
+                    └────────┬─────────┘
+                             │
+                             ▼
+                    ┌──────────────────┐
+                    │     BPM Output   │
+                    └──────────────────┘
+```
+
+---
+
+# Como Executar
+
+## Requisitos
+
+- Python;
+- Webcam;
+- OpenCV;
+- NumPy.
+
+## Instalar dependências
+
+```bash
+pip install numpy opencv-python
+```
+
+## Clonar o repositório
+
+```bash
+git clone https://github.com/seu-usuario/Monitor-de-frequencia-Cardiaca-por-WEB-CAM.git
+cd Monitor-de-frequencia-Cardiaca-por-WEB-CAM
+```
+
+## Executar
+
+```bash
+python main.py
+```
+
+O sistema inicia a captura da webcam e executa o pipeline de processamento em tempo real.
+
+---
+
+# Estrutura Conceitual do Projeto
+
+```text
+Monitor-de-frequencia-Cardiaca-por-WEB-CAM/
+│
+├── main.py
+├── README.md
+└── ...
+```
+
+A implementação principal concentra o processamento necessário para captura, filtragem e análise do sinal.
+
+---
+
+# O que este projeto demonstra
+
+- Processamento Digital de Sinais;
+- Processamento de sinais biomédicos;
+- Fotopletismografia Remota;
+- Visão Computacional;
+- OpenCV;
+- Processamento de vídeo;
+- Pirâmides Gaussianas;
+- Filtros digitais FIR;
+- Transformada de Fourier;
+- Análise espectral;
+- Extração de sinais a partir de vídeo;
+- Processamento em tempo real;
+- Integração entre Python e processamento de sinais.
+
+---
+
+# Casos de Uso Experimentais
+
+A abordagem pode servir como base para pesquisa e prototipagem em:
+
+- Monitoramento remoto;
+- Biofeedback;
+- Telemedicina;
+- Análise não invasiva de sinais fisiológicos;
+- Human-computer interaction;
+- Estudos de processamento de sinais biomédicos.
+
+Esses casos representam possibilidades de aplicação da técnica e não validações clínicas do sistema.
+
+---
+
+# Limitações
+
+- O sistema depende da qualidade da webcam;
+- Iluminação pode afetar o sinal extraído;
+- Movimento do usuário pode introduzir artefatos;
+- O resultado depende do FPS e das características da câmera;
+- O projeto foi validado em um cenário experimental específico;
+- Não substitui equipamentos médicos ou dispositivos clínicos;
+- A validação com smartwatch não equivale a validação clínica.
+
+---
+
+# Melhorias Futuras
+
+- Detecção automática da região de interesse;
+- Métodos rPPG mais robustos;
+- Implementação de POS, CHROM ou ICA;
+- Compensação de movimento;
+- Redução adaptativa de ruído;
+- Suporte a diferentes condições de iluminação;
+- Validação com maior número de participantes;
+- Comparação com diferentes dispositivos de referência;
+- Processamento em tempo real mais robusto;
+- Estimativa de outras métricas fisiológicas;
+- Interface gráfica dedicada.
+
+---
+
+# Referências
+
+- McDuff, J. D. et al. (2017). *Fusing Partial Camera Signal for Non-Contact Pulse Rate Variability Measurement.*
+- Proakis, J. G. (2007). *Digital Signal Processing.*
+
+---
+
+# Status Final
+
+🟢 **Concluído**
+
+O projeto possui sua implementação principal concluída, incluindo:
+
+- ✅ Captura de vídeo por webcam;
+- ✅ Processamento com OpenCV;
+- ✅ Extração de sinal rPPG;
+- ✅ Pirâmides Gaussianas;
+- ✅ Filtragem FIR;
+- ✅ Máscara de frequência;
+- ✅ Transformada de Fourier;
+- ✅ Estimativa de BPM;
+- ✅ Processamento em tempo real;
+- ✅ Validação experimental comparativa;
+- ✅ Documentação técnica.
+
+O projeto permanece como uma aplicação prática de **Processamento Digital de Sinais, Visão Computacional e Engenharia Biomédica**, desenvolvida no contexto acadêmico de pós-graduação em Engenharia Elétrica.
+
+---
+
+# Autores
+
+**André L. C. S. Santos**  
+**Thales M. Marques**  
+**Yuri F. Dubbern**
+
+---
+
+# Licença
+
+MIT License
+
+Copyright (c) 2026 Yuri F. Dubbern, André L. C. S. Santos, Thales M. Marques
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
