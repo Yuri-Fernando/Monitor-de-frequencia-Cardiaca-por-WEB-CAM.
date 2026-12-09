@@ -1,6 +1,8 @@
-# Monitor de Frequência Cardíaca via Webcam (rPPG)
+# ❤️ Monitor de Frequência Cardíaca via Webcam (rPPG) — estimativa de BPM sem contato, do vídeo da webcam à análise espectral
 
-### Computer Vision · Digital Signal Processing · Biomedical Signal Processing · Python · OpenCV
+### Python · OpenCV · NumPy · Matplotlib · DSP (filtro FIR, FFT) · Pirâmides Gaussianas · rPPG
+
+![python](https://img.shields.io/badge/python-3-4a5563) ![license](https://img.shields.io/badge/license-MIT%20(no%20README)-4a5563)
 
 ## Status
 
@@ -12,7 +14,7 @@ O sistema implementa um monitor de frequência cardíaca em tempo real utilizand
 
 ---
 
-## Sobre o Projeto
+## Descrição / Contexto
 
 A proposta é extrair sinais relacionados ao pulso cardíaco a partir de pequenas variações na coloração da pele observadas nos frames de vídeo.
 
@@ -40,7 +42,7 @@ O projeto combina **Visão Computacional, Processamento Digital de Sinais e aná
 
 ---
 
-## Objetivo
+## 🎯 Objetivo
 
 Desenvolver um sistema capaz de estimar a frequência cardíaca utilizando somente uma webcam, aplicando técnicas de:
 
@@ -53,7 +55,7 @@ Desenvolver um sistema capaz de estimar a frequência cardíaca utilizando somen
 
 ---
 
-## Funcionalidades
+## ⚙️ Funcionalidades
 
 - Captura de vídeo em tempo real;
 - Processamento de frames com OpenCV;
@@ -67,7 +69,7 @@ Desenvolver um sistema capaz de estimar a frequência cardíaca utilizando somen
 
 ---
 
-# Pipeline de Processamento
+## ⚙️ Funcionamento — Pipeline de Processamento
 
 ```text
 1. Captura do vídeo
@@ -93,7 +95,7 @@ Desenvolver um sistema capaz de estimar a frequência cardíaca utilizando somen
 
 ---
 
-# Tecnologias e Conceitos
+## 🛠️ Tecnologias e Conceitos
 
 | Categoria | Tecnologia / Conceito |
 |---|---|
@@ -109,7 +111,7 @@ Desenvolver um sistema capaz de estimar a frequência cardíaca utilizando somen
 
 ---
 
-# Fotopletismografia Remota (rPPG)
+## Fotopletismografia Remota (rPPG)
 
 A **rPPG** permite estimar informações relacionadas ao pulso cardíaco a partir de alterações muito sutis na coloração da pele observadas por uma câmera.
 
@@ -131,7 +133,7 @@ Frequência cardíaca
 
 ---
 
-# Pirâmides Gaussianas
+## Pirâmides Gaussianas
 
 O processamento utiliza pirâmides Gaussianas para decomposição espacial e redução de ruído.
 
@@ -146,7 +148,7 @@ Essa etapa contribui para a decomposição espacial utilizada no processamento d
 
 ---
 
-# Filtro Digital FIR
+## Filtro Digital FIR
 
 Para isolar a faixa de frequência correspondente à frequência cardíaca humana, o projeto utiliza um **filtro passa-banda FIR**.
 
@@ -174,7 +176,7 @@ A frequência de corte é definida dinamicamente a partir do FPS da câmera.
 
 ---
 
-# Máscara de Frequência
+## Máscara de Frequência
 
 Após a transformação para o domínio da frequência, o sistema aplica uma máscara para preservar somente os componentes dentro da banda de interesse.
 
@@ -196,7 +198,7 @@ A abordagem ajuda a reduzir componentes associados a ruídos e variações de il
 
 ---
 
-# Transformada de Fourier
+## Transformada de Fourier
 
 A **FFT (Fast Fourier Transform)** é utilizada para transformar o sinal temporal em sua representação no domínio da frequência.
 
@@ -216,7 +218,7 @@ BPM
 
 ---
 
-# Resultados
+## 📊 Resultados
 
 O sistema foi validado comparando a frequência obtida pela webcam com uma medição simultânea realizada por smartwatch.
 
@@ -233,7 +235,7 @@ Os resultados obtidos apresentaram consistência com a faixa observada durante a
 
 ---
 
-# Arquitetura Conceitual
+## 🏗️ Arquitetura Conceitual
 
 ```text
                     ┌──────────────────┐
@@ -279,53 +281,61 @@ Os resultados obtidos apresentaram consistência com a faixa observada durante a
 
 ---
 
-# Como Executar
+## ▶️ Como rodar localmente
 
-## Requisitos
+### Requisitos
 
 - Python;
 - Webcam;
 - OpenCV;
-- NumPy.
+- NumPy;
+- Matplotlib (importado por `sinais.py`).
 
-## Instalar dependências
-
-```bash
-pip install numpy opencv-python
-```
-
-## Clonar o repositório
+### Instalar dependências
 
 ```bash
-git clone https://github.com/seu-usuario/Monitor-de-frequencia-Cardiaca-por-WEB-CAM.git
-cd Monitor-de-frequencia-Cardiaca-por-WEB-CAM
+pip install numpy opencv-python matplotlib
 ```
 
-## Executar
+### Clonar o repositório
 
 ```bash
-python main.py
+git clone https://github.com/Yuri-Fernando/Monitor-de-frequencia-Cardiaca-por-WEB-CAM..git
+cd Monitor-de-frequencia-Cardiaca-por-WEB-CAM.
 ```
 
-O sistema inicia a captura da webcam e executa o pipeline de processamento em tempo real.
+> O nome do repositório termina em ponto; no Windows, clone informando uma pasta de destino sem o ponto final (ex.: `git clone <url> Monitor-WEBCAM`).
+
+### Executar
+
+A implementação principal está em [`sinais.py`](sinais.py) (não há `main.py` versionado). Sem argumento, o script abre a webcam padrão; opcionalmente recebe o caminho de um vídeo como primeiro argumento:
+
+```bash
+python sinais.py
+# ou, a partir de um arquivo de vídeo
+python sinais.py <video.avi>
+```
+
+O sistema inicia a captura da webcam e executa o pipeline de processamento em tempo real. Comandos não reexecutados nesta revisão de documentação.
 
 ---
 
-# Estrutura Conceitual do Projeto
+## 📁 Estrutura do repositório
 
 ```text
-Monitor-de-frequencia-Cardiaca-por-WEB-CAM/
-│
-├── main.py
-├── README.md
-└── ...
+Monitor-de-frequencia-Cardiaca-por-WEB-CAM./
+├── sinais.py              # implementação: captura, pirâmide Gaussiana, filtro FIR, FFT e BPM
+├── image.png              # captura de tela do monitor em execução
+├── Projeto Final.iml      # arquivos de configuração do projeto na IDE (PyCharm)
+├── aws.xml, misc.xml, modules.xml, profiles_settings.xml, workspace.xml
+└── README.md
 ```
 
 A implementação principal concentra o processamento necessário para captura, filtragem e análise do sinal.
 
 ---
 
-# O que este projeto demonstra
+## O que este projeto demonstra
 
 - Processamento Digital de Sinais;
 - Processamento de sinais biomédicos;
@@ -343,7 +353,7 @@ A implementação principal concentra o processamento necessário para captura, 
 
 ---
 
-# Casos de Uso Experimentais
+## 🚀 Aplicações — Casos de Uso Experimentais
 
 A abordagem pode servir como base para pesquisa e prototipagem em:
 
@@ -358,7 +368,7 @@ Esses casos representam possibilidades de aplicação da técnica e não valida�
 
 ---
 
-# Limitações
+## ⚠️ Limitações
 
 - O sistema depende da qualidade da webcam;
 - Iluminação pode afetar o sinal extraído;
@@ -370,7 +380,15 @@ Esses casos representam possibilidades de aplicação da técnica e não valida�
 
 ---
 
-# Melhorias Futuras
+## 🗺️ Roadmap
+
+**F0 — Pipeline rPPG em tempo real** ✅ Concluída — captura, pirâmides Gaussianas, filtro FIR, FFT e estimativa de BPM em `sinais.py`.
+
+**F1 — Validação experimental comparativa** ✅ Concluída — comparação com smartwatch (79,5 — 83,4 BPM), sem valor clínico.
+
+**F2 — Melhorias futuras** ⏳ Planejada — itens abaixo, nenhum implementado nesta versão.
+
+### 🔮 Melhorias Futuras
 
 - Detecção automática da região de interesse;
 - Métodos rPPG mais robustos;
@@ -386,14 +404,23 @@ Esses casos representam possibilidades de aplicação da técnica e não valida�
 
 ---
 
-# Referências
+## 🖼️ Evidências
+
+<p align="center">
+<a href="image.png"><img src="image.png" width="520"></a>
+<br><sub>Captura de tela versionada no repositório.</sub>
+</p>
+
+---
+
+## 📚 Referências
 
 - McDuff, J. D. et al. (2017). *Fusing Partial Camera Signal for Non-Contact Pulse Rate Variability Measurement.*
 - Proakis, J. G. (2007). *Digital Signal Processing.*
 
 ---
 
-# Status Final
+## Status
 
 🟢 **Concluído**
 
@@ -415,7 +442,16 @@ O projeto permanece como uma aplicação prática de **Processamento Digital de 
 
 ---
 
-# Autores
+## 🤖 Autor
+
+**Yuri Fernando Dubbern**
+
+Engenharia Elétrica · Ciência da Computação · Inteligência Artificial ·
+Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
+
+[LinkedIn](https://www.linkedin.com/in/yuridubbern) · [GitHub](https://github.com/Yuri-Fernando) · [Lattes](http://lattes.cnpq.br/7151392692642166) · [Linktree](https://linktr.ee/yuri.f.dubbern)
+
+### Coautores do projeto
 
 **André L. C. S. Santos**  
 **Thales M. Marques**  
@@ -423,8 +459,11 @@ O projeto permanece como uma aplicação prática de **Processamento Digital de 
 
 ---
 
-# Licença
+## Licença
 
+MIT — texto da licença declarado neste README (não há arquivo `LICENSE` separado no repositório).
+
+```text
 MIT License
 
 Copyright (c) 2026 Yuri F. Dubbern, André L. C. S. Santos, Thales M. Marques
@@ -446,3 +485,4 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+```
