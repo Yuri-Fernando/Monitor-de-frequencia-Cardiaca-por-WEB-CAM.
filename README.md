@@ -20,22 +20,17 @@ A proposta é extrair sinais relacionados ao pulso cardíaco a partir de pequena
 
 O fluxo geral é:
 
-```text
-Webcam
-  ↓
-Captura de Frames
-  ↓
-Processamento da Região de Interesse
-  ↓
-Extração do Sinal rPPG
-  ↓
-Filtragem Digital
-  ↓
-FFT
-  ↓
-Pico de Frequência
-  ↓
-Estimativa de BPM
+```mermaid
+flowchart TB
+    n1["Webcam"]
+    n2["Captura de Frames"]
+    n3["Processamento da Região de Interesse"]
+    n4["Extração do Sinal rPPG"]
+    n5["Filtragem Digital"]
+    n6["FFT"]
+    n7["Pico de Frequência"]
+    n8["Estimativa de BPM"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8
 ```
 
 O projeto combina **Visão Computacional, Processamento Digital de Sinais e análise de sinais biomédicos** em uma aplicação de monitoramento sem contato físico.
@@ -71,26 +66,19 @@ Desenvolver um sistema capaz de estimar a frequência cardíaca utilizando somen
 
 ## ⚙️ Funcionamento — Pipeline de Processamento
 
-```text
-1. Captura do vídeo
-        ↓
-2. Processamento dos frames
-        ↓
-3. Extração da informação cromática
-        ↓
-4. Processamento espacial
-        ↓
-5. Extração do sinal temporal
-        ↓
-6. Aplicação do filtro FIR
-        ↓
-7. Transformada de Fourier
-        ↓
-8. Identificação do pico espectral
-        ↓
-9. Conversão para BPM
-        ↓
-10. Exibição da frequência cardíaca
+```mermaid
+flowchart TB
+    n1["1. Captura do vídeo"]
+    n2["2. Processamento dos frames"]
+    n3["3. Extração da informação cromática"]
+    n4["4. Processamento espacial"]
+    n5["5. Extração do sinal temporal"]
+    n6["6. Aplicação do filtro FIR"]
+    n7["7. Transformada de Fourier"]
+    n8["8. Identificação do pico espectral"]
+    n9["9. Conversão para BPM"]
+    n10["10. Exibição da frequência cardíaca"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8 --> n9 --> n10
 ```
 
 ---
@@ -117,18 +105,15 @@ A **rPPG** permite estimar informações relacionadas ao pulso cardíaco a parti
 
 No projeto, o vídeo é processado para extrair um sinal temporal relacionado às variações do fluxo sanguíneo microvascular.
 
-```text
-Webcam
-   ↓
-Variações cromáticas
-   ↓
-Sinal temporal
-   ↓
-Filtragem
-   ↓
-Análise espectral
-   ↓
-Frequência cardíaca
+```mermaid
+flowchart TB
+    n1["Webcam"]
+    n2["Variações cromáticas"]
+    n3["Sinal temporal"]
+    n4["Filtragem"]
+    n5["Análise espectral"]
+    n6["Frequência cardíaca"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6
 ```
 
 ---
@@ -180,18 +165,15 @@ A frequência de corte é definida dinamicamente a partir do FPS da câmera.
 
 Após a transformação para o domínio da frequência, o sistema aplica uma máscara para preservar somente os componentes dentro da banda de interesse.
 
-```text
-Sinal original
-      ↓
-FFT
-      ↓
-Máscara passa-banda
-      ↓
-Remoção de componentes fora da banda
-      ↓
-Sinal filtrado
-      ↓
-Pico espectral
+```mermaid
+flowchart TB
+    n1["Sinal original"]
+    n2["FFT"]
+    n3["Máscara passa-banda"]
+    n4["Remoção de componentes fora da banda"]
+    n5["Sinal filtrado"]
+    n6["Pico espectral"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6
 ```
 
 A abordagem ajuda a reduzir componentes associados a ruídos e variações de iluminação e movimento.
@@ -204,16 +186,14 @@ A **FFT (Fast Fourier Transform)** é utilizada para transformar o sinal tempora
 
 O principal objetivo é identificar o pico espectral correspondente ao pulso cardíaco.
 
-```text
-Sinal temporal
-      ↓
-FFT
-      ↓
-Espectro de frequência
-      ↓
-Maior componente na banda cardíaca
-      ↓
-BPM
+```mermaid
+flowchart LR
+    n1["Sinal temporal"]
+    n2["FFT"]
+    n3["Espectro de frequência"]
+    n4["Maior componente na banda cardíaca"]
+    n5["BPM"]
+    n1 --> n2 --> n3 --> n4 --> n5
 ```
 
 ---
@@ -237,46 +217,17 @@ Os resultados obtidos apresentaram consistência com a faixa observada durante a
 
 ## 🏗️ Arquitetura Conceitual
 
-```text
-                    ┌──────────────────┐
-                    │      Webcam      │
-                    └────────┬─────────┘
-                             │
-                             ▼
-                    ┌──────────────────┐
-                    │ OpenCV / Frames  │
-                    └────────┬─────────┘
-                             │
-                             ▼
-                    ┌──────────────────┐
-                    │ Gaussian Pyramid │
-                    │   Processing     │
-                    └────────┬─────────┘
-                             │
-                             ▼
-                    ┌──────────────────┐
-                    │    rPPG Signal   │
-                    └────────┬─────────┘
-                             │
-                             ▼
-                    ┌──────────────────┐
-                    │    FIR Filter    │
-                    └────────┬─────────┘
-                             │
-                             ▼
-                    ┌──────────────────┐
-                    │       FFT        │
-                    └────────┬─────────┘
-                             │
-                             ▼
-                    ┌──────────────────┐
-                    │ Frequency Peak   │
-                    └────────┬─────────┘
-                             │
-                             ▼
-                    ┌──────────────────┐
-                    │     BPM Output   │
-                    └──────────────────┘
+```mermaid
+flowchart TB
+    n1["Webcam"]
+    n2["OpenCV / Frames"]
+    n3["Gaussian Pyramid Processing"]
+    n4["rPPG Signal"]
+    n5["FIR Filter"]
+    n6["FFT"]
+    n7["Frequency Peak"]
+    n8["BPM Output"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8
 ```
 
 ---
@@ -407,7 +358,7 @@ Esses casos representam possibilidades de aplicação da técnica e não valida�
 ## 🖼️ Evidências
 
 <p align="center">
-<a href="image.png"><img src="image.png" width="520"></a>
+<a href="image.png"><img src="image.png" width="100%"></a>
 <br><sub>Captura de tela versionada no repositório.</sub>
 </p>
 
