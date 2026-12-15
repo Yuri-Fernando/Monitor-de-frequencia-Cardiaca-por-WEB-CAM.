@@ -275,7 +275,7 @@ O sistema inicia a captura da webcam e executa o pipeline de processamento em te
 
 ```text
 Monitor-de-frequencia-Cardiaca-por-WEB-CAM./
-├── sinais.py              # implementação: captura, pirâmide Gaussiana, filtro FIR, FFT e BPM
+├── sinais.py              # captura, pirâmide, FIR, FFT, BPM
 ├── image.png              # captura de tela do monitor em execução
 ├── Projeto Final.iml      # arquivos de configuração do projeto na IDE (PyCharm)
 ├── aws.xml, misc.xml, modules.xml, profiles_settings.xml, workspace.xml
