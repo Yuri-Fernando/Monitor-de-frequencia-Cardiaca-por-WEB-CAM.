@@ -22,15 +22,17 @@ O fluxo geral é:
 
 ```mermaid
 flowchart TB
-    n1["Webcam"]
-    n2["Captura de Frames"]
-    n3["Processamento da Região de Interesse"]
-    n4["Extração do Sinal rPPG"]
-    n5["Filtragem Digital"]
-    n6["FFT"]
-    n7["Pico de Frequência"]
-    n8["Estimativa de BPM"]
-    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8
+    subgraph R1[" "]
+        direction LR
+        n1["Webcam"] --> n2["Captura de Frames"] --> n3["Processamento da Região de Interesse"] --> n4["Extração do Sinal rPPG"]
+    end
+    subgraph R2[" "]
+        direction LR
+        n5["Filtragem Digital"] --> n6["FFT"] --> n7["Pico de Frequência"] --> n8["Estimativa de BPM"]
+    end
+    R1 --> R2
+    style R1 fill:none,stroke:none
+    style R2 fill:none,stroke:none
 ```
 
 O projeto combina **Visão Computacional, Processamento Digital de Sinais e análise de sinais biomédicos** em uma aplicação de monitoramento sem contato físico.
@@ -68,17 +70,17 @@ Desenvolver um sistema capaz de estimar a frequência cardíaca utilizando somen
 
 ```mermaid
 flowchart TB
-    n1["1. Captura do vídeo"]
-    n2["2. Processamento dos frames"]
-    n3["3. Extração da informação cromática"]
-    n4["4. Processamento espacial"]
-    n5["5. Extração do sinal temporal"]
-    n6["6. Aplicação do filtro FIR"]
-    n7["7. Transformada de Fourier"]
-    n8["8. Identificação do pico espectral"]
-    n9["9. Conversão para BPM"]
-    n10["10. Exibição da frequência cardíaca"]
-    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8 --> n9 --> n10
+    subgraph R1[" "]
+        direction LR
+        n1["1. Captura do vídeo"] --> n2["2. Processamento dos frames"] --> n3["3. Extração da informação cromática"] --> n4["4. Processamento espacial"] --> n5["5. Extração do sinal temporal"]
+    end
+    subgraph R2[" "]
+        direction LR
+        n6["6. Aplicação do filtro FIR"] --> n7["7. Transformada de Fourier"] --> n8["8. Identificação do pico espectral"] --> n9["9. Conversão para BPM"] --> n10["10. Exibição da frequência cardíaca"]
+    end
+    R1 --> R2
+    style R1 fill:none,stroke:none
+    style R2 fill:none,stroke:none
 ```
 
 ---
@@ -106,14 +108,8 @@ A **rPPG** permite estimar informações relacionadas ao pulso cardíaco a parti
 No projeto, o vídeo é processado para extrair um sinal temporal relacionado às variações do fluxo sanguíneo microvascular.
 
 ```mermaid
-flowchart TB
-    n1["Webcam"]
-    n2["Variações cromáticas"]
-    n3["Sinal temporal"]
-    n4["Filtragem"]
-    n5["Análise espectral"]
-    n6["Frequência cardíaca"]
-    n1 --> n2 --> n3 --> n4 --> n5 --> n6
+flowchart LR
+    n1["Webcam"] --> n2["Variações cromáticas"] --> n3["Sinal temporal"] --> n4["Filtragem"] --> n5["Análise espectral"] --> n6["Frequência cardíaca"]
 ```
 
 ---
@@ -166,14 +162,8 @@ A frequência de corte é definida dinamicamente a partir do FPS da câmera.
 Após a transformação para o domínio da frequência, o sistema aplica uma máscara para preservar somente os componentes dentro da banda de interesse.
 
 ```mermaid
-flowchart TB
-    n1["Sinal original"]
-    n2["FFT"]
-    n3["Máscara passa-banda"]
-    n4["Remoção de componentes fora da banda"]
-    n5["Sinal filtrado"]
-    n6["Pico espectral"]
-    n1 --> n2 --> n3 --> n4 --> n5 --> n6
+flowchart LR
+    n1["Sinal original"] --> n2["FFT"] --> n3["Máscara passa-banda"] --> n4["Remoção de componentes fora da banda"] --> n5["Sinal filtrado"] --> n6["Pico espectral"]
 ```
 
 A abordagem ajuda a reduzir componentes associados a ruídos e variações de iluminação e movimento.
@@ -219,15 +209,17 @@ Os resultados obtidos apresentaram consistência com a faixa observada durante a
 
 ```mermaid
 flowchart TB
-    n1["Webcam"]
-    n2["OpenCV / Frames"]
-    n3["Gaussian Pyramid Processing"]
-    n4["rPPG Signal"]
-    n5["FIR Filter"]
-    n6["FFT"]
-    n7["Frequency Peak"]
-    n8["BPM Output"]
-    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8
+    subgraph R1[" "]
+        direction LR
+        n1["Webcam"] --> n2["OpenCV / Frames"] --> n3["Gaussian Pyramid Processing"] --> n4["rPPG Signal"]
+    end
+    subgraph R2[" "]
+        direction LR
+        n5["FIR Filter"] --> n6["FFT"] --> n7["Frequency Peak"] --> n8["BPM Output"]
+    end
+    R1 --> R2
+    style R1 fill:none,stroke:none
+    style R2 fill:none,stroke:none
 ```
 
 ---
@@ -274,15 +266,15 @@ O sistema inicia a captura da webcam e executa o pipeline de processamento em te
 ## 📁 Estrutura do repositório
 
 ```text
-Monitor-de-frequencia-Cardiaca-por-WEB-CAM./
-├── sinais.py              # captura, pirâmide, FIR, FFT, BPM
-├── image.png              # captura de tela do monitor em execução
-├── Projeto Final.iml      # arquivos de configuração do projeto na IDE (PyCharm)
-├── aws.xml, misc.xml, modules.xml, profiles_settings.xml, workspace.xml
-└── README.md
+Monitor-WEBCAM/
+├── sinais.py               # captura, pirâmide, FIR, FFT, BPM
+├── image.png               # captura de tela do monitor em execução
+├── Projeto Final.iml       # projeto da IDE (PyCharm)
+├── aws.xml · misc.xml · modules.xml · profiles_settings.xml · workspace.xml  # configuração da IDE
+└── LICENSE · README.md
 ```
 
-A implementação principal concentra o processamento necessário para captura, filtragem e análise do sinal.
+Não há `.gitignore`: os XML da IDE (PyCharm) foram versionados junto com o código; saídas geradas durante a execução não são versionadas.
 
 ---
 
